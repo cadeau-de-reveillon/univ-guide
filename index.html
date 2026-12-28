@@ -67,7 +67,7 @@ ul{text-align:left;font-size:18px;line-height:1.65}
 <div class="lockBadge" id="lockBadge">🔒</div>
 </div>
 <br>
-<div class="click" id="clickText">🔒 Mazal msakker...</div>
+<div class="click" id="clickText">🔒 Il est verrouillé pour l’instant...</div>
 </section>
 
 <section class="card show" id="lockedInfo">
@@ -146,7 +146,7 @@ function render(){
   gift.classList.toggle('locked',!open);
   title.innerHTML=open?'Offre Spéciale<br>Réveillon':'Cadeau de<br>Réveillon';
   subtitle.textContent=open?"Un cadeau t'attend pour bien commencer l'année 🎆":"J'ai caché un cadeau dans ce lien 🎆";
-  clickText.textContent=open?'👆 Clique sur le cadeau':'🔒 Mazal msakker...';
+  clickText.textContent=open?'👆 Clique sur le cadeau':'🔒 Il est verrouillé pour l’instant...';
 }
 
 function setAll(cls,val){
@@ -224,7 +224,7 @@ giftWrap.addEventListener('click',()=>{
     giftWrap.classList.remove('shake');
     void giftWrap.offsetWidth;
     giftWrap.classList.add('shake');
-    clickText.textContent='🔒 Mazal msakker, reviens le 30 à 20h';
+    clickText.textContent='🔒 Il est verrouillé pour l’instant, reviens le 30 à 20h';
     return;
   }
   playSound();
