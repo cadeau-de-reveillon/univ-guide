@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Offre Réveillon - UNIV Guide de Poche</title>
+<title>Cadeau de Réveillon - UNIV Guide de Poche</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;color:white;text-align:center;background:radial-gradient(circle at top,#14532d,#052e16 55%,#02170b);min-height:100vh;overflow-x:hidden}
@@ -17,13 +17,25 @@ body{margin:0;font-family:Arial,sans-serif;color:white;text-align:center;backgro
 .badge{display:inline-block;background:#dc2626;padding:8px 16px;border-radius:999px;font-weight:bold}
 h1{font-size:42px;line-height:1.05;margin:18px 0 8px;color:#fde68a;text-shadow:0 3px 18px #000}
 .sub{font-size:19px;opacity:.95}
-.gift{font-size:150px;cursor:pointer;margin:28px 0 6px;filter:drop-shadow(0 0 28px gold);animation:bounce 1.1s infinite}
+.giftWrap{position:relative;display:inline-block;margin:24px 0 6px}
+.gift{font-size:150px;cursor:pointer;filter:drop-shadow(0 0 28px gold);animation:bounce 1.1s infinite}
+.gift.locked{filter:grayscale(.25) drop-shadow(0 0 18px #facc15)}
 @keyframes bounce{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-24px) rotate(3deg) scale(1.06)}}
-.click{font-size:21px;font-weight:bold;background:white;color:#14532d;display:inline-block;padding:13px 22px;border-radius:999px;animation:pulse 1s infinite}
+.lockBadge{position:absolute;right:-8px;bottom:18px;font-size:58px;background:white;border:4px solid #facc15;border-radius:50%;width:92px;height:92px;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(0,0,0,.45);animation:santa 1.6s infinite}
+.shake{animation:shake .45s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-13px) rotate(-4deg)}40%{transform:translateX(13px) rotate(4deg)}60%{transform:translateX(-9px)}80%{transform:translateX(9px)}}
+.click{font-size:20px;font-weight:bold;background:white;color:#14532d;display:inline-block;padding:13px 22px;border-radius:999px;animation:pulse 1s infinite}
 @keyframes pulse{50%{transform:scale(1.06)}}
-.offer{display:none;background:rgba(255,255,255,.97);color:#14532d;border-radius:28px;padding:24px 18px;margin-top:26px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
-.offer.show{display:block;animation:pop .7s ease}
+.card{display:none;background:rgba(255,255,255,.97);color:#14532d;border-radius:28px;padding:24px 18px;margin-top:26px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.card.show{display:block;animation:pop .7s ease}
 @keyframes pop{0%{transform:scale(.6) translateY(50px);opacity:0}70%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+.openDate{font-size:27px;font-weight:bold;line-height:1.3}
+.openDate span{color:#dc2626}
+.places{background:#fef3c7;border:2px dashed #f59e0b;border-radius:16px;padding:12px;font-weight:bold;font-size:19px}
+.countTitle{font-weight:bold;margin:18px 0 8px;font-size:18px}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 18px}
+.count div{background:#14532d;color:white;border-radius:14px;padding:10px 2px}
+.count b{display:block;font-size:25px;color:#fde68a}
 .book{background:linear-gradient(145deg,#166534,#052e16);color:#facc15;border:4px solid #facc15;border-radius:18px;padding:28px 14px;margin:14px auto;max-width:330px;box-shadow:0 16px 30px rgba(0,0,0,.3);animation:float 2.4s infinite}
 @keyframes float{50%{transform:translateY(-9px) rotate(-1deg)}}
 .book b{font-size:52px;letter-spacing:3px}
@@ -31,13 +43,9 @@ h1{font-size:42px;line-height:1.05;margin:18px 0 8px;color:#fde68a;text-shadow:0
 .price{font-size:22px}
 .price s{color:#dc2626}
 .price strong{display:block;font-size:58px;color:#dc2626;line-height:1}
-.promo{background:#fef3c7;border:2px dashed #f59e0b;border-radius:16px;padding:12px;font-weight:bold}
-.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}
-.count div{background:#14532d;color:white;border-radius:14px;padding:10px 2px}
-.count b{display:block;font-size:25px;color:#fde68a}
 ul{text-align:left;font-size:18px;line-height:1.65}
 .wa{display:block;background:#25d366;color:white;text-decoration:none;font-size:21px;font-weight:bold;padding:18px;border-radius:999px;box-shadow:0 10px 24px rgba(37,211,102,.45);animation:pulse 1.2s infinite}
-.small{font-size:14px;opacity:.8}
+.small{font-size:14px;opacity:.85}
 .santa{position:fixed;right:12px;bottom:16px;font-size:66px;background:white;border-radius:50%;padding:7px;z-index:5;box-shadow:0 10px 24px rgba(0,0,0,.4);animation:santa 1.6s infinite}
 @keyframes santa{50%{transform:translateY(-14px) rotate(7deg)}}
 .snowman{position:fixed;left:10px;bottom:12px;font-size:58px;z-index:5}
@@ -50,24 +58,43 @@ ul{text-align:left;font-size:18px;line-height:1.65}
 <div class="lights" id="lights"></div>
 <main class="wrap">
 <div class="badge">🎄 Y STUDENT GUIDE 🎄</div>
-<h1>Offre Spéciale<br>Réveillon</h1>
-<p class="sub">Un cadeau t'attend pour bien commencer l'année 🎆</p>
+<h1 id="title">Cadeau de<br>Réveillon</h1>
+<p class="sub" id="subtitle">J'ai caché un cadeau dans ce lien 🎆</p>
 
 <section id="giftSection">
-<div class="gift" id="gift">🎁</div>
-<div class="click">👆 Clique sur le cadeau</div>
+<div class="giftWrap" id="giftWrap">
+<div class="gift locked" id="gift">🎁</div>
+<div class="lockBadge" id="lockBadge">🔒</div>
+</div>
+<br>
+<div class="click" id="clickText">🔒 Mazal msakker...</div>
 </section>
 
-<section class="offer" id="offer">
+<section class="card show" id="lockedInfo">
+<p class="openDate">Le cadeau s'ouvre<br><span>le 30 décembre à 20h</span></p>
+<div class="places">🎁 Seulement 5 places<br>● ● ● ● ●</div>
+<p class="countTitle">Il s'ouvre dans :</p>
+<div class="count">
+<div><b class="d">0</b>Jours</div>
+<div><b class="h">0</b>Heures</div>
+<div><b class="m">0</b>Min</div>
+<div><b class="s">0</b>Sec</div>
+</div>
+<a class="wa" href="https://wa.me/213781984895?text=Bonjour%20%F0%9F%8E%81%20Pr%C3%A9viens-moi%20quand%20le%20cadeau%20s%27ouvre%20le%2030%20d%C3%A9cembre%20%C3%A0%2020h%2C%20je%20veux%20%C3%AAtre%20parmi%20les%205%20premiers">🔔 Préviens-moi sur WhatsApp</a>
+<p class="small">Clique sur le bouton, envoie le message déjà écrit, et je te préviens dès l'ouverture.</p>
+</section>
+
+<section class="card" id="offer">
 <div class="badge">🔥 -50% RÉVEILLON</div>
 <div class="book">🎓<br><b>UNIV</b><span>Guide de Poche</span><p>دليل الطالب الجامعي</p></div>
 <p class="price"><s>1000 DA</s><strong>500 DA</strong></p>
-<div class="promo">🎁 Pour les 5 premiers acheteurs seulement<br>● ● ● ● ●<br>5 places</div>
+<div class="places">🎁 Pour les 5 premiers acheteurs seulement<br>● ● ● ● ●<br>5 places</div>
+<p class="countTitle">L'offre se termine dans :</p>
 <div class="count">
-<div><b id="d">0</b>Jours</div>
-<div><b id="h">0</b>Heures</div>
-<div><b id="m">0</b>Min</div>
-<div><b id="s">0</b>Sec</div>
+<div><b class="d">0</b>Jours</div>
+<div><b class="h">0</b>Heures</div>
+<div><b class="m">0</b>Min</div>
+<div><b class="s">0</b>Sec</div>
 </div>
 <ul>
 <li>✅ Étudiants L1, L2 et L3</li>
@@ -84,6 +111,17 @@ ul{text-align:left;font-size:18px;line-height:1.65}
 <div class="santa">🎅</div>
 
 <script>
+const OPEN_DATE=new Date('2026-12-30T20:00:00+01:00');
+const END_DATE=new Date('2027-01-05T23:59:59+01:00');
+const gift=document.getElementById('gift');
+const giftWrap=document.getElementById('giftWrap');
+const lockBadge=document.getElementById('lockBadge');
+const clickText=document.getElementById('clickText');
+const title=document.getElementById('title');
+const subtitle=document.getElementById('subtitle');
+const lockedInfo=document.getElementById('lockedInfo');
+const offer=document.getElementById('offer');
+
 const lights=document.getElementById('lights');
 for(let i=0;i<18;i++)lights.appendChild(document.createElement('span'));
 
@@ -98,6 +136,38 @@ for(let i=0;i<85;i++){
   f.style.animationDelay=(-Math.random()*8)+'s';
   document.body.appendChild(f);
 }
+
+function isOpen(){return Date.now()>=OPEN_DATE.getTime()}
+
+function render(){
+  const open=isOpen();
+  lockBadge.style.display=open?'none':'flex';
+  lockedInfo.classList.toggle('show',!open);
+  gift.classList.toggle('locked',!open);
+  title.innerHTML=open?'Offre Spéciale<br>Réveillon':'Cadeau de<br>Réveillon';
+  subtitle.textContent=open?"Un cadeau t'attend pour bien commencer l'année 🎆":"J'ai caché un cadeau dans ce lien 🎆";
+  clickText.textContent=open?'👆 Clique sur le cadeau':'🔒 Mazal msakker...';
+}
+
+function setAll(cls,val){
+  document.querySelectorAll('.'+cls).forEach(el=>el.textContent=val);
+}
+function tick(){
+  const open=isOpen();
+  if(open!==tick.wasOpen){
+    tick.wasOpen=open;
+    render();
+    if(open)confetti();
+  }
+  const target=open?END_DATE:OPEN_DATE;
+  let diff=Math.max(0,target-Date.now());
+  setAll('d',Math.floor(diff/86400000));
+  setAll('h',Math.floor(diff/3600000)%24);
+  setAll('m',Math.floor(diff/60000)%60);
+  setAll('s',Math.floor(diff/1000)%60);
+}
+tick.wasOpen=isOpen();
+render();tick();setInterval(tick,1000);
 
 function tone(ctx,freq,start,dur,type,vol){
   const o=ctx.createOscillator(),g=ctx.createGain();
@@ -125,6 +195,13 @@ function playSound(){
   boom(ctx,.25);boom(ctx,.85);boom(ctx,1.45);
   if(navigator.vibrate)navigator.vibrate([80,50,120]);
 }
+function playLocked(){
+  const ctx=new(window.AudioContext||window.webkitAudioContext)();
+  ctx.resume();
+  tone(ctx,185,0,.14,'square',.14);
+  tone(ctx,139,.16,.2,'square',.14);
+  if(navigator.vibrate)navigator.vibrate([60,40,60]);
+}
 function confetti(){
   const colors=['#ef4444','#facc15','#22c55e','#38bdf8','#ffffff'];
   for(let i=0;i<80;i++){
@@ -141,24 +218,22 @@ function confetti(){
   }
 }
 
-document.getElementById('gift').addEventListener('click',()=>{
+giftWrap.addEventListener('click',()=>{
+  if(!isOpen()){
+    playLocked();
+    giftWrap.classList.remove('shake');
+    void giftWrap.offsetWidth;
+    giftWrap.classList.add('shake');
+    clickText.textContent='🔒 Mazal msakker, reviens le 30 à 20h';
+    return;
+  }
   playSound();
   confetti();
   document.getElementById('giftSection').style.display='none';
-  const offer=document.getElementById('offer');
+  lockedInfo.classList.remove('show');
   offer.classList.add('show');
   setTimeout(()=>offer.scrollIntoView({behavior:'smooth'}),250);
 });
-
-const end=new Date('2027-01-05T23:59:59');
-function timer(){
-  let diff=Math.max(0,end-new Date());
-  document.getElementById('d').textContent=Math.floor(diff/86400000);
-  document.getElementById('h').textContent=Math.floor(diff/3600000)%24;
-  document.getElementById('m').textContent=Math.floor(diff/60000)%60;
-  document.getElementById('s').textContent=Math.floor(diff/1000)%60;
-}
-timer();setInterval(timer,1000);
 </script>
 </body>
 </html>
